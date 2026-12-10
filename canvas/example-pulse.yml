@@ -4,9 +4,7 @@
 # Cas test RÉTROACTIF : on documente ce qui aurait dû être produit par le système
 # si le projet avait été passé au pipeline complet.
 #
-# Projet réel : ~/Desktop/pulse/ déployé sur https://pulse-one-brown.vercel.app
-# Repo : https://github.com/VincentG32/pulse
-# Stack actuelle : Next.js 16 + TS + Tailwind v4 + Airtable + JWT custom + Vercel
+# Projet réel : Pulse, devenu Echo (en ligne). Stack de l'époque : Next.js + TypeScript + Tailwind + Airtable + Vercel
 # Statut : V1 → V1.5 → V2-V5 livrés (5 incréments)
 # =============================================================================
 
@@ -126,7 +124,7 @@ discovery:
   contrarian_output:
     fatal_flaws:
       - "Anti-double-vote côté UI seulement = contournable par curl → la barrière DOIT être API"
-      - "Si le token Airtable atteint le browser, fuite totale de la base"
+      - "Si la clé de la base atteint le navigateur, fuite totale des données"
     hidden_assumptions:
       - "On suppose que les votes ont du sens — mais qu'est-ce qui empêche un user de créer 3 idées identiques pour booster sa visibilité ?"
       - "Pas d'historique : si un feedback est supprimé, on perd la trace"
@@ -192,7 +190,7 @@ tech_advisor:
     composants:
       frontend: "Next.js 16 App Router + Tailwind v4"
       backend: "Next.js API routes"
-      database: "Airtable (5 tables)"
+      database: "Airtable"
       hosting: "Vercel free tier"
       monitoring: "Sentry + Vercel Analytics"
       other: ["bcryptjs", "JWT custom", "zod", "Upstash Redis", "Resend", "dnd-kit", "recharts", "Playwright"]
@@ -224,8 +222,8 @@ gtm:
   mvp_scope:
     must:
       - feature: "Auth email + mot de passe (bcrypt 8 chars min)"
-        description: "Inscription, login, logout. Rôle user par défaut, admin via Airtable manuel."
-        acceptance: "Un user peut créer un compte, se connecter, se déconnecter — cookie JWT httpOnly"
+        description: "Inscription, login, logout. Rôle user par défaut, admin attribué manuellement."
+        acceptance: "Un user peut créer un compte, se connecter, se déconnecter — session sécurisée côté serveur"
       - feature: "CRUD feedbacks (Title, Description, Type)"
         description: "3 types (Bug / Idée / Amélioration). Édition/suppression réservées au créateur."
         acceptance: "Création OK, édition/suppression bloquées 403 si pas le créateur"
@@ -269,7 +267,7 @@ gtm:
         acceptance: "Sans Resend : URLs en console. Avec : email reçu."
       - feature: "Rate limiting"
         description: "Upstash Redis sliding window sur login/signup/vote"
-        acceptance: "Limite testée : 6e login en 1min → 429"
+        acceptance: "Limite de tentatives de connexion testée"
       - feature: "Observabilité"
         description: "Sentry (errors) + Vercel Analytics (Web Vitals)"
         acceptance: "Erreur reproduite → reçue dans Sentry dashboard"
@@ -324,31 +322,31 @@ delivery:
             bdd_scenario: |
               Étant donné un visiteur sur /signup
               Quand il saisit email + mot de passe valides
-              Alors un compte user est créé, un cookie JWT httpOnly est posé
+              Alors un compte user est créé, une session sécurisée est ouverte
               Et il est redirigé sur /feedbacks
             acceptance_criteria:
               - "bcrypt 8 chars min"
               - "Cookie sameSite=lax, secure en prod"
-              - "JWT signé HS256 avec JWT_SECRET serveur"
+              - "Session signée côté serveur, secret jamais exposé"
             priority: must
           # ... STORY-2 à STORY-N (CRUD feedbacks, votes, admin)
         tickets: []
 
       dev_output:
-        code_repo: "https://github.com/VincentG32/pulse"
+        code_repo: "(dépôt privé)"
         branches: ["main"]
         commits: ["..."]
         tests_unit_coverage: 0.0      # pas de tests unit dans le contexte (E2E suffit)
         tests_integration_status: green
 
       audit_tech_report:
-        securite: green               # 3 couches sécu : token serveur, JWT cookie httpOnly, auth par ressource
+        securite: green               # 3 couches de sécurité : accès aux données côté serveur, session sécurisée, droits par ressource
         qualite_code: green           # TypeScript strict + ESLint
         accessibilite: orange         # WCAG fondations OK, audit complet en V5
         scalabilite: green            # Vercel CDN + Airtable free tier OK pour < 1000 users
         performance: green            # Server Components + Lighthouse OK
         privacy: green                # Cookie httpOnly, pas de tracking
-        details_url: "https://github.com/VincentG32/pulse/actions"
+        details_url: "(dépôt privé)"
         blocking_issues: []
 
       qa_e2e_report:
@@ -359,7 +357,7 @@ delivery:
 
       deploy_output:
         deployed_at: "2026-05-05T22:30:00+02:00"
-        delivery_url: "https://pulse-one-brown.vercel.app"
+        delivery_url: "(produit en ligne sous le nom Echo)"
         deployment_method: auto       # git push → Vercel
         rollback_available: true
 
@@ -391,7 +389,7 @@ delivery:
       qa_e2e_report:
         scenarios_count: 10
         scenarios_passed: 10
-        screenshots_url: "https://github.com/VincentG32/pulse/tree/main/tests/screenshots"
+        screenshots_url: "(dépôt privé)"
       audit_tech_report:
         securite: green
         qualite_code: green
@@ -429,7 +427,7 @@ feedback:
       severity: warning
       type: "rate_limit_triggered"
       message_metier: "Un utilisateur a tenté 6 logins en 1 minute — limité automatiquement. Pas d'action requise."
-      action_taken_auto: "Upstash Redis a bloqué la 6e tentative (429)"
+      action_taken_auto: "La limite de tentatives a bloqué l'excès de connexions"
       action_required_human: null
     - timestamp: "2026-05-08T03:00:00+02:00"
       severity: info

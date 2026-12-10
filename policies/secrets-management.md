@@ -79,10 +79,10 @@ flowchart TD
 
 ```bash
 # 1. Au premier setup d'un secret (manuel)
-security add-generic-password -a "vincent" -s "ANTHROPIC_API_KEY" -w "sk-ant-..."
+security add-generic-password -a "$USER" -s "ANTHROPIC_API_KEY" -w "sk-ant-..."
 
 # 2. Au lancement d'une session de travail (script de démarrage)
-export ANTHROPIC_API_KEY=$(security find-generic-password -a "vincent" -s "ANTHROPIC_API_KEY" -w)
+export ANTHROPIC_API_KEY=$(security find-generic-password -a "$USER" -s "ANTHROPIC_API_KEY" -w)
 
 # 3. Les agents lisent depuis l'env, jamais depuis un fichier
 import os
@@ -288,7 +288,5 @@ Le Canvas n'est PAS un secret en soi (c'est juste de la donnée structurée). Ma
 ## 📝 Décisions ouvertes
 
 - [ ] Tester `sops` + `age` sur le `.anonymization-map.json` (sprint 3 ?)
-- [ ] Installer le pre-commit hook `gitleaks` sur ce repo dès maintenant
-- [ ] Activer le secret scanning GitHub natif sur `VincentG32/solo-builder-ai` (Settings → Code security)
 - [ ] Politique de rotation : 90 jours partout ou 60 jours sur certains plus sensibles ?
 - [ ] Choix gestionnaire mots de passe principal : Keychain natif suffisant ou 1Password ? À trancher.
