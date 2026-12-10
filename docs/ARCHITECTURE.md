@@ -181,7 +181,7 @@ Claude Code découvre automatiquement les compétences de `.claude/skills/` et l
 | Classification et routage des données | [`policies/data-classification.md`](../policies/data-classification.md) |
 | Injection de prompt, secrets, profil perso | [`policies/`](../policies/) |
 | Choix des modèles | [`agents/light-specs.md`](../agents/light-specs.md#-répartition-des-modèles) |
-| Feux, bilan, comités | [`AUTOPILOTE.md`](../AUTOPILOTE.md) |
+| Feux, bilan, comités | [La nuit de l'autopilote](../cas/autopilote/) (version publique allégée) |
 | Gardien de la vision | À spécifier : il rédige les critères d'acceptation avant chaque mission |
 
 Dans le dépôt privé, ces éléments sont repris dans `socle/` et chargés par `CLAUDE.md`. Règle : un élément du socle n'existe qu'à un seul endroit, les briques y renvoient.
@@ -203,7 +203,7 @@ Pourquoi deux moteurs : Claude Code lit nativement les compétences et les sous-
 
 ## 10. L'autopilote, un mode d'exécution du socle
 
-L'autopilote n'est pas une partie du développement : c'est une **façon de faire tourner n'importe quelle chaîne sans Vincent**. Aujourd'hui il exécute des missions de développement et de documentation ; demain il pourra rédiger des brouillons de contenu la nuit, que Vincent trie le matin. Ses règles (rien en production sans le go de Vincent, données de test seulement, feux, bilan) font partie du socle et s'appliquent à toute chaîne qu'il exécute. Voir [`AUTOPILOTE.md`](../AUTOPILOTE.md).
+L'autopilote n'est pas une partie du développement : c'est une **façon de faire tourner n'importe quelle chaîne sans Vincent**. Aujourd'hui il exécute des missions de développement et de documentation ; demain il pourra rédiger des brouillons de contenu la nuit, que Vincent trie le matin. Ses règles (rien en production sans le go de Vincent, données de test seulement, feux, bilan) font partie du socle et s'appliquent à toute chaîne qu'il exécute. Voir [la nuit de l'autopilote](../cas/autopilote/).
 
 ---
 

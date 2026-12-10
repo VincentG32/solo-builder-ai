@@ -2,7 +2,7 @@
 
 > ← [Retour à l'accueil](../README.md)
 >
-> Les pièces de la méthode : [sécurité](../SECURITY.md) · [politiques](../policies/) · [architecture](../docs/ARCHITECTURE.md) · [fiches d'agents](../agents/) · [Canvas, la mémoire d'un projet](../canvas/) · [autopilote](../AUTOPILOTE.md)
+> Les pièces de la méthode : [sécurité](../SECURITY.md) · [politiques](../policies/) · [architecture](../docs/ARCHITECTURE.md) · [fiches d'agents](../agents/) · [Canvas, la mémoire d'un projet](../canvas/) · [autopilote](../cas/autopilote/)
 
 > **Système d'agents IA pour produire seul des projets de qualité agence.**
 > Stack : CrewAI · LangGraph · Playwright · CLI sécu (Bandit / npm audit / Lighthouse)
@@ -376,7 +376,7 @@ Le système peut avancer **sans moi devant l'écran**. Une session Claude Code d
 - **Un comité qui construit et un comité qui conteste**, séparés, et un feu 🟢 🟠 🔴 par fonctionnalité. La sécurité, l'argent, les suppressions et les messages sont toujours 🔴 : ils attendent ma décision.
 - **Un bilan écrit au réveil** : je relis et je décide de ce qui est fusionné.
 
-Les consignes de l'agent sont dans [`AUTOPILOTE.md`](../AUTOPILOTE.md). Premier run, dans la nuit du 23 au 24/11/2026 : 13 demandes de fusion, aucune alerte rouge, et deux brouillons qui assouplissaient une règle de sécurité ont été corrigés par le relecteur avant de m'arriver.
+Les règles de l'agent sont résumées dans [la nuit de l'autopilote](../cas/autopilote/). Premier run, dans la nuit du 23 au 24/11/2026 : 13 demandes de fusion, aucune alerte rouge, et deux brouillons qui assouplissaient une règle de sécurité ont été corrigés par le relecteur avant de m'arriver.
 
 ---
 
