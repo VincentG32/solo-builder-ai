@@ -38,8 +38,8 @@ flowchart LR
     H -->|non, avec une raison| A
     P --> M[📊 Tout est tracé et mesuré]
 
-    style H fill:#fff4e1
-    style P fill:#d4edda
+    style H fill:#fff4e1,color:#1f2328
+    style P fill:#d4edda,color:#1f2328
 ```
 
 

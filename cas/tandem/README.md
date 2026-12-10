@@ -31,9 +31,9 @@ flowchart TD
     H -->|refus commenté| E
     H -->|validation| I[Production<br/>déclarant prévenu]
 
-    style C fill:#fff4e1
-    style H fill:#fff4e1
-    style I fill:#d4edda
+    style C fill:#fff4e1,color:#1f2328
+    style H fill:#fff4e1,color:#1f2328
+    style I fill:#d4edda,color:#1f2328
 ```
 
 | Étape | Qui | Ce qui se passe |
@@ -55,9 +55,9 @@ flowchart LR
     L[🤖 Robot de livraison] -->|peut| L1[✅ Déplacer dev<br/>puis préproduction]
     PO[👤 Responsable produit] -->|seul son clic| M[✅ Mise en production]
 
-    style PO fill:#fff4e1
-    style M fill:#d4edda
-    style A2 fill:#f8d7da
+    style PO fill:#fff4e1,color:#1f2328
+    style M fill:#d4edda,color:#1f2328
+    style A2 fill:#f8d7da,color:#1f2328
 ```
 
 
@@ -84,10 +84,10 @@ flowchart TD
     V -->|validation| P[✅ Production]
     V2 -->|validation| P
 
-    style H fill:#f8d7da
-    style P fill:#d4edda
-    style V fill:#fff4e1
-    style V2 fill:#fff4e1
+    style H fill:#f8d7da,color:#1f2328
+    style P fill:#d4edda,color:#1f2328
+    style V fill:#fff4e1,color:#1f2328
+    style V2 fill:#fff4e1,color:#1f2328
 ```
 
 

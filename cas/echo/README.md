@@ -48,8 +48,8 @@ flowchart LR
     H --> P[🔀 Pivot vers la V2<br/>kanban + notifications]
     A -.->|non suivi| P
 
-    style H fill:#fff4e1
-    style P fill:#d4edda
+    style H fill:#fff4e1,color:#1f2328
+    style P fill:#d4edda,color:#1f2328
 ```
 
 Ce n'est pas la seule fois. Les agents proposaient un MVP limité aux retours et aux votes : j'ai ajouté l'administration, car sans modération l'outil devient incontrôlable dès les premiers utilisateurs malveillants. Ces décisions sont tracées avec leur justification dans le [Canvas du projet](../../canvas/example-pulse.yml), un exercice rétroactif qui a servi à éprouver le format du Canvas sur un cas réel.
