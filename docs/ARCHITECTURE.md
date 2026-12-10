@@ -140,7 +140,7 @@ etapes:
 ## 7. Le rangement
 
 ```text
-solo-builder-system/            (dépôt privé)
+dépôt privé/                    
 ├── CLAUDE.md                   charge le socle à chaque session
 ├── AUTOPILOTE.md               consignes du mode autopilote
 ├── socle/                      règles détaillées : sécurité, données, modèles, feux, bilan
@@ -190,7 +190,7 @@ Dans le dépôt privé, ces éléments sont repris dans `socle/` et chargés par
 
 ## 9. Deux dépôts
 
-| | Public `solo-builder-ai` | Privé `solo-builder-system` |
+| | Public `solo-builder-ai` | Privé |
 |---|---|---|
 | Rôle | Vitrine : montrer la démarche et la conception | Le système qui tourne au quotidien |
 | Contenu | Conception, socle, specs des agents, ce document, **un exemple exécutable CrewAI + LangGraph** | Socle actif, briques (compétences et sous-agents), chaînes |
@@ -220,7 +220,7 @@ L'autopilote n'est pas une partie du développement : c'est une **façon de fair
 
 ## 12. Points ouverts
 
-- ~~Fichiers protégés de l'autopilote dans le dépôt privé~~ **Décidé par Vincent le 26/11/2026** : dans le dépôt privé, seule `.claude/settings.json` reste 🔴 ; toute création ou modification d'une brique (`.claude/skills/`, `.claude/agents/`) est 🟠 et signalée explicitement au bilan, puisqu'une brique devient une consigne pour les sessions suivantes. À inscrire dans l'`AUTOPILOTE.md` du dépôt privé.
+- ~~Fichiers protégés de l'autopilote dans le dépôt privé~~ **Décidé par Vincent le 26/11/2026** : les fichiers qui deviennent des consignes pour les sessions suivantes sont protégés, et toute modification est signalée au bilan.
 - **Gardien de la vision** : brique à spécifier.
 - **Format exact du Canvas en compétences** : à valider sur la première chaîne convertie.
 - **Choix d'un sous-agent en Fable 5.2 dans Claude Code** : à vérifier au premier run qui contient du code.

@@ -186,64 +186,15 @@ Cumulés sur un projet Express perso : **80-90% d'économie** vs profil client s
 
 ---
 
-## 📚 Catalogue de mes projets : application du profil
+## 📚 Application du profil par type de projet
 
-### Projet 1 : Apport d'affaires (existant : `contexte/projet_apport_affaires.md`)
-
-| Item | Choix |
-|---|---|
-| Classification données | 🟠 Sensible (réseau, TJM, mention employeur) |
-| Mode Discovery | 🔴 Complet (juridique + concurrentiel + commission) |
-| Stack technique | Tier 0 no-code (Airtable + Make + Apify + Waalaxy + Yousign) : **forcée par moi** |
-| Niveau d'autonomie système | Élevée (je connais mon domaine, peu de surprises) |
-| Sentinelle | Basique (monitoring webhooks Make + alertes Airtable) |
-| Agent Livrable | Off (pas de client à informer) |
-
-### Projet 2 : Coaching santé (existant : `contexte/projet_coaching_sante/`)
-
-| Item | Choix |
-|---|---|
-| Classification données | 🟠 Sensible (données santé personnelles, catégorie spéciale RGPD) |
-| Mode Discovery | 🔴 Complet (RGPD santé sensible si jamais publication) |
-| Stack technique | Tier 1 HTML statique (déjà v4) : possible évolution Tier 3 si publication |
-| Niveau d'autonomie système | Très élevée (single-user, pas de risque externe) |
-| Sentinelle | Aucune (app locale, pas de prod) |
-| Agent Livrable | Off |
-
-### Projet 3 : CV interactif (existant : `~/projects/cv/` déployé Vercel)
-
-| Item | Choix |
-|---|---|
-| Classification données | 🟢 Public (déjà en ligne) |
-| Mode Discovery | 🟢 Express (idée claire, pas de concurrent à challenger) |
-| Stack technique | Tier 2 JAMstack (Astro + Vercel) : déjà en place |
-| Niveau d'autonomie système | Élevée |
-| Sentinelle | Active (downtime alerte + monitoring SEO basique) |
-| Agent Livrable | Off |
-
-### Projet 4 : Programme d'objectifs personnels (à venir)
-
-| Item | Choix |
-|---|---|
-| Classification données | 🟠 Sensible (vie privée, objectifs intimes) |
-| Mode Discovery | 🟢 Express (cible = toi seul, pas de marché) |
-| Stack technique | Tier 1 HTML statique probable |
-| Niveau d'autonomie système | Très élevée |
-| Sentinelle | Aucune |
-| Agent Livrable | Off |
-
-### Projet 5 : Création site web (à venir, selon ambition)
-
-| Item | Choix possible |
-|---|---|
-| Classification données | 🟢 Public à 🟡 Interne |
-| Mode Discovery | 🟢 Express à 🟡 Standard selon ambition (vitrine vs conversion) |
-| Stack technique | Tier 2 JAMstack (Astro / Next.js) |
-| Niveau d'autonomie système | Élevée |
-| Sentinelle | Active (SEO, perf, downtime) |
-| Agent Livrable | Off |
-
----
+| Type de projet | Classification données | Mode Discovery | Autonomie du système | Sentinelle |
+|---|---|---|---|---|
+| Outil no-code qui manipule des données de réseau professionnel | 🟠 Sensible | 🔴 Complet (juridique, concurrence) | Élevée | Basique |
+| Application de suivi santé personnelle | 🟠 Sensible (catégorie spéciale RGPD) | 🔴 Complet si publication | Très élevée (usage personnel) | Aucune tant que locale |
+| Site vitrine ou CV en ligne | 🟢 Public | 🟢 Express | Élevée | Active (disponibilité, SEO) |
+| Outil d'objectifs personnels | 🟠 Sensible (vie privée) | 🟢 Express | Très élevée | Aucune |
+| Site web pour un tiers | 🟢 Public à 🟡 Interne | 🟢 Express à 🟡 Standard | Élevée | Active (SEO, performance, disponibilité) |
 
 ## 🚦 Transition `perso` → `client` (futur)
 
